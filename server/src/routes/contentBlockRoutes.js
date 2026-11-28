@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const contentBlockController = require('../controllers/contentBlockController');
-const { protect } = require('../middleware/auth');
+const { protect } = require('../middleware/authMiddleware');
 
 router.get('/', contentBlockController.getAllBlocks);
 router.get('/:idOrKey', contentBlockController.getBlock);

@@ -6,7 +6,7 @@ import { useWebsiteContent } from '../../context/WebsiteContentContext';
 const DEFAULT_FAQS = [
   {
     question: 'How do I book a tour package with BlackForest Holidays?',
-    answer: 'You can easily request a booking or quote by clicking "Enquire Now" or "Plan My Trip" on any tour page, sending us a message via WhatsApp, or calling our helpline at +91 90432 02008 / 90432 02009. Our travel specialists will promptly assist you with custom quotes and bookings.'
+    answer: 'You can easily request a booking or quote by clicking "Enquire Now" or "Plan My Trip" on any tour page, sending us a message via WhatsApp, or calling our helpline at +91 97429 77700 / +91 97428 77700. Our travel specialists will promptly assist you with custom quotes and bookings.'
   },
   {
     question: 'Can I fully customize my travel itinerary?',

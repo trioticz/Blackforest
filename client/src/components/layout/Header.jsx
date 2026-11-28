@@ -26,7 +26,7 @@ export default function Header() {
   const { content: headerContent } = useWebsiteContent('global.header', {
     announcement_text: 'Plan your 2026 holiday escape with Black Forest Holidays — Personalized travel experiences',
     announcement_active: true,
-    phone: '+91 90432 02008',
+    phone: '+91 97429 77700',
     phone_label: 'Call Us',
     cta_label: 'Plan My Trip',
     cta_url: '#enquiry'

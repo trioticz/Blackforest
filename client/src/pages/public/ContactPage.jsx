@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { enquiryService } from '../../services/allServices';
 import { useSettings } from '../../context/SiteSettingsContext';
@@ -12,17 +12,18 @@ import OfficesMapSection from '../../components/contact/OfficesMapSection';
 export default function ContactPage() {
   const { content: heroContent } = useWebsiteContent('contact.hero', {
     headline: 'Reach Out to Our Specialists',
-    subheadline: 'Whether you have a specific destination in mind or need inspiration, we are here to help.'
+    subheadline: 'Whether you have a specific destination in mind or need inspiration, we are here to help.',
+    office_hours: 'Monday – Saturday: 9:30 AM – 7:00 PM (IST)'
   });
 
   const { content: officesContent } = useWebsiteContent('contact.offices', {
     bengaluru_title: 'Bengaluru Office',
     bengaluru_address: '737, 3rd Floor, Kheny Plaza CMH Main Road, 2nd Cross Rd, Indiranagar, Bengaluru 560038',
-    bengaluru_phone: '+91 90432 02008',
+    bengaluru_phone: '+91 97429 77700',
     bengaluru_email: 'info@blackforestholidays.com',
     coimbatore_title: 'Coimbatore Head Office',
     coimbatore_address: '76, 1st Floor, 8th Street, Crosscut Road, Gandhipuram, Coimbatore 641012',
-    coimbatore_phone: '+91 90432 02009',
+    coimbatore_phone: '+91 97428 77700',
     coimbatore_email: 'booking@blackforestholidays.com'
   });
 
@@ -32,6 +33,22 @@ export default function ContactPage() {
   );
   const { settings } = useSettings();
   const { showToast } = useToast();
+
+  // Resolve dynamic values from Settings API (Render MySQL) and CMS Sections
+  const contactConfig = settings?.contactConfig || settings?.socialLinks?.contactConfig || {};
+
+  const bengaluruTitle = contactConfig.bengaluru_title || officesContent.bengaluru_title || 'Bengaluru Office';
+  const bengaluruPhone = contactConfig.bengaluru_phone || officesContent.bengaluru_phone || '+91 97429 77700';
+  const bengaluruEmail = contactConfig.bengaluru_email || officesContent.bengaluru_email || 'info@blackforestholidays.com';
+  const bengaluruAddress = contactConfig.bengaluru_address || officesContent.bengaluru_address || '737, 3rd Floor, Kheny Plaza CMH Main Road, 2nd Cross Rd, Indiranagar, Bengaluru 560038';
+
+  const coimbatoreTitle = contactConfig.coimbatore_title || officesContent.coimbatore_title || 'Coimbatore Head Office';
+  const coimbatorePhone = contactConfig.coimbatore_phone || officesContent.coimbatore_phone || '+91 97428 77700';
+  const coimbatoreEmail = contactConfig.coimbatore_email || officesContent.coimbatore_email || 'booking@blackforestholidays.com';
+  const coimbatoreAddress = contactConfig.coimbatore_address || officesContent.coimbatore_address || settings?.address || '76, 1st Floor, 8th Street, Crosscut Road, Gandhipuram, Coimbatore 641012';
+
+  const whatsappNumber = contactConfig.whatsapp || settings?.whatsapp || '+91 9742877700 / 9742977700';
+  const officeHours = contactConfig.office_hours || heroContent.office_hours || 'Monday – Saturday: 9:30 AM – 7:00 PM (IST)';
 
   const [loading, setLoading] = useState(false);
   
@@ -379,12 +396,22 @@ export default function ContactPage() {
                     <div className="w-6 h-6 rounded-full bg-[#1dc5ce] text-white flex items-center justify-center shrink-0 mt-0.5">
                       <Mail className="w-3.5 h-3.5" />
                     </div>
-                    <a
-                      href={`mailto:${officesContent.bengaluru_email || 'info@blackforestholidays.com'}`}
-                      className="hover:text-[#5ba14a] transition-colors font-normal text-gray-800"
-                    >
-                      {officesContent.bengaluru_email || 'info@blackforestholidays.com'}
-                    </a>
+                    <div className="font-normal text-gray-800 space-y-0.5">
+                      <a
+                        href={`mailto:${bengaluruEmail}`}
+                        className="hover:text-[#5ba14a] transition-colors block"
+                      >
+                        {bengaluruEmail}
+                      </a>
+                      {coimbatoreEmail && coimbatoreEmail !== bengaluruEmail && (
+                        <a
+                          href={`mailto:${coimbatoreEmail}`}
+                          className="hover:text-[#5ba14a] transition-colors block text-gray-600 text-xs sm:text-sm"
+                        >
+                          {coimbatoreEmail}
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   {/* Phone Numbers */}
@@ -393,19 +420,39 @@ export default function ContactPage() {
                       <Phone className="w-3.5 h-3.5" />
                     </div>
                     <div className="font-normal text-gray-800">
-                      <a href={`tel:${officesContent.bengaluru_phone || '+919043202008'}`} className="hover:text-[#5ba14a] transition-colors">
-                        {officesContent.bengaluru_phone || '+91 90432 02008'}
+                      <a href={`tel:${bengaluruPhone.replace(/\s+/g, '')}`} className="hover:text-[#5ba14a] transition-colors">
+                        {bengaluruPhone}
                       </a>
-                      {officesContent.coimbatore_phone && (
+                      {coimbatorePhone && coimbatorePhone !== bengaluruPhone && (
                         <>
                           <span> / </span>
-                          <a href={`tel:${officesContent.coimbatore_phone}`} className="hover:text-[#5ba14a] transition-colors">
-                            {officesContent.coimbatore_phone}
+                          <a href={`tel:${coimbatorePhone.replace(/\s+/g, '')}`} className="hover:text-[#5ba14a] transition-colors">
+                            {coimbatorePhone}
                           </a>
                         </>
                       )}
                     </div>
                   </div>
+
+                  {/* WhatsApp */}
+                  {whatsappNumber && (
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <MessageCircle className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="font-normal text-gray-800">
+                        <a
+                          href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '').slice(-10)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#25D366] transition-colors"
+                        >
+                          {whatsappNumber}
+                        </a>
+                        <span className="text-[11px] text-gray-400 block font-light">WhatsApp Support</span>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Bengaluru Address */}
                   <div className="flex items-start gap-3.5">
@@ -413,7 +460,7 @@ export default function ContactPage() {
                       <MapPin className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-normal text-gray-800 leading-relaxed max-w-md">
-                      {officesContent.bengaluru_address || '737, 3rd Floor, Kheny Plaza CMH Main Road, 2nd Cross Rd, Binnamangala, Indiranagar, Bengaluru, Karnataka 560038'}
+                      {bengaluruAddress}
                     </span>
                   </div>
 
@@ -423,7 +470,7 @@ export default function ContactPage() {
                       <MapPin className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-normal text-gray-800 leading-relaxed max-w-md">
-                      {officesContent.coimbatore_address || '76, 1st floor, 8th Street, Crosscut Road, Gandhipuram, Coimbatore – 641012'}
+                      {coimbatoreAddress}
                     </span>
                   </div>
 
@@ -438,12 +485,8 @@ export default function ContactPage() {
 
                 <div className="space-y-4 text-sm sm:text-base text-gray-800 font-medium max-w-md">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                    <span>Monday — Friday</span>
-                    <span className="text-gray-600 font-normal">8am — 9pm</span>
-                  </div>
-                  <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                    <span>Saturday — Sunday</span>
-                    <span className="text-gray-600 font-normal">9am — 6pm</span>
+                    <span>Operating Hours</span>
+                    <span className="text-gray-600 font-normal">{officeHours}</span>
                   </div>
                 </div>
               </div>

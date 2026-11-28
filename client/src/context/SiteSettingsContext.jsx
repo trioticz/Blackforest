@@ -45,10 +45,15 @@ export const SiteSettingsProvider = ({ children }) => {
             footerConfig = JSON.parse(res.data.footerText);
           } catch (_) {}
         }
+        const contactConfig =
+          res.data.contactConfig ||
+          res.data.socialLinks?.contactConfig ||
+          {};
         setSettings((prev) => ({
           ...prev,
           ...res.data,
           footerConfig,
+          contactConfig,
           socialLinks: res.data.socialLinks || prev.socialLinks
         }));
       }

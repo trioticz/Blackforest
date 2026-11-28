@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const pageSectionController = require('../controllers/pageSectionController');
-const { protect } = require('../middleware/auth');
+const { protect } = require('../middleware/authMiddleware');
 
 // Public & Preview section retrieval
 router.get('/', pageSectionController.getAllSections);

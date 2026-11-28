@@ -255,7 +255,7 @@ export const defaultPageSections = [
     content: {
       announcement_text: 'Plan your 2026 holiday escape with Black Forest Holidays — Personalized travel experiences',
       announcement_active: true,
-      phone: '+91 90432 02008',
+      phone: '+91 97429 77700',
       phone_label: 'Call Us',
       cta_label: 'Plan My Trip',
       cta_url: '#enquiry'
@@ -392,11 +392,11 @@ export const defaultPageSections = [
     content: {
       bengaluru_title: 'Bengaluru Office',
       bengaluru_address: '737, 3rd Floor, Kheny Plaza CMH Main Road, 2nd Cross Rd, Indiranagar, Bengaluru 560038',
-      bengaluru_phone: '+91 90432 02008',
+      bengaluru_phone: '+91 97429 77700',
       bengaluru_email: 'info@blackforestholidays.com',
       coimbatore_title: 'Coimbatore Head Office',
       coimbatore_address: '76, 1st Floor, 8th Street, Crosscut Road, Gandhipuram, Coimbatore 641012',
-      coimbatore_phone: '+91 90432 02009',
+      coimbatore_phone: '+91 97428 77700',
       coimbatore_email: 'booking@blackforestholidays.com'
     }
   },
@@ -526,7 +526,7 @@ export const defaultContentBlocks = [
       subheading: 'Connect with our luxury travel curators to design your personalized bespoke itinerary.',
       button_text: 'Plan My Trip',
       button_url: '#enquiry',
-      phone_number: '+91 90432 02008'
+      phone_number: '+91 97429 77700 / +91 97428 77700'
     }
   },
   {
